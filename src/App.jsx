@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
-import Dashboard from '/pages/Dashboard';
-import ProductPage from '/pages/ProductPage';
-import CartPage from '/pages/CartPage';
+import Dashboard from './pages/Dashboard';
+import ProductPage from './pages/ProductPage';
+import CartPage from './pages/CartPage';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
