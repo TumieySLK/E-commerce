@@ -5,7 +5,7 @@ import BagPanel from '../components/Bagpanel';
 function ProductPage({ addToBag, bagItems }) {
   const { id } = useParams();
 
-  // find the product that matches the id in the link
+  
   const product = products.find(function (item) {
     return item.id === Number(id);
   });

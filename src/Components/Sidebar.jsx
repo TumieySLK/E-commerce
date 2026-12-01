@@ -62,14 +62,14 @@ function Sidebar({ open, onOpen, onClose }) {
         {open && <span>My Bag</span>}
       </Link>
 
-      {/* Logout */}
+      {/* Leave */}
       <Link to="/" className="mt-auto flex items-center gap-3 rounded-lg bg-rose-700 p-2 text-white">
         <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
           <path d="M16 17l5-5-5-5" />
           <path d="M21 12H9" />
         </svg>
-        {open && <span>Logout</span>}
+        {open && <span>Leave</span>}
       </Link>
     </aside>
   );
