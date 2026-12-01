@@ -1,19 +1,43 @@
 import { Link } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import products from '../data/products';
-import { selectCartItems, removeItem, increaseQty, decreaseQty } from '../store/cartSlice';
-import BagPanel from '../components/Bagpanel';
+import BagPanel from '../components/BagPanel';
 
-function CartPage() {
-  const items = useSelector(selectCartItems);
-  const dispatch = useDispatch();
+function CartPage({ bagItems, setBagItems }) {
+  function increaseQty(id) {
+    setBagItems(
+      bagItems.map(function (item) {
+        if (item.id === id) {
+          return { ...item, qty: item.qty + 1 };
+        }
+        return item;
+      })
+    );
+  }
+
+  function decreaseQty(id) {
+    setBagItems(
+      bagItems.map(function (item) {
+        if (item.id === id && item.qty > 1) {
+          return { ...item, qty: item.qty - 1 };
+        }
+        return item;
+      })
+    );
+  }
+
+  function removeItem(id) {
+    setBagItems(
+      bagItems.filter(function (item) {
+        return item.id !== id;
+      })
+    );
+  }
 
   return (
-    <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_260px]">
+    <section className="grid grid-cols-1 gap-6 px-3 py-4 pl-16 md:pl-20 md:pr-4 lg:grid-cols-[1fr_260px]">
       <div className="min-w-0">
         <h1 className="mb-6 text-3xl">Check your Bag Items</h1>
 
-        {items.length === 0 && (
+        {bagItems.length === 0 && (
           <p className="text-stone-600">
             Your bag is empty.{' '}
             <Link to="/" className="font-semibold text-amber-700">
@@ -23,12 +47,7 @@ function CartPage() {
         )}
 
         <div className="grid gap-4">
-          {items.map(function (item) {
-            // get the description and rating from the product list
-            const info = products.find(function (product) {
-              return product.id === item.id;
-            });
-
+          {bagItems.map(function (item) {
             return (
               <div key={item.id} className="grid grid-cols-[96px_1fr] gap-4 rounded-2xl bg-white p-4 md:grid-cols-[128px_1fr]">
                 <img src={item.image} alt={item.name} className="h-24 w-24 object-contain md:h-32 md:w-32" />
@@ -39,17 +58,17 @@ function CartPage() {
                       <h3 className="text-xl">{item.name}</h3>
                       <button
                         onClick={function () {
-                          dispatch(removeItem(item.id));
+                          removeItem(item.id);
                         }}
                         className="text-xs text-rose-700"
                       >
                         Remove
                       </button>
                     </div>
-                    <p className="text-sm text-stone-500">{item.variant}</p>
-                    <p className="mt-1 text-xs">{info && info.description}</p>
+                    <p className="text-sm text-stone-500">{item.color}</p>
+                    <p className="mt-1 text-xs">{item.description}</p>
                     <p className="mt-1 text-sm text-amber-700">
-                      ★★★★★ <span className="text-xs">{info && info.rating} / 5</span>
+                      ★★★★★ <span className="text-xs">{item.rating} / 5</span>
                     </p>
                   </div>
 
@@ -60,7 +79,7 @@ function CartPage() {
                     <div className="grid grid-cols-3 items-center gap-3 text-center">
                       <button
                         onClick={function () {
-                          dispatch(decreaseQty(item.id));
+                          decreaseQty(item.id);
                         }}
                         className="text-rose-700"
                       >
@@ -69,7 +88,7 @@ function CartPage() {
                       <span>{item.qty}</span>
                       <button
                         onClick={function () {
-                          dispatch(increaseQty(item.id));
+                          increaseQty(item.id);
                         }}
                         className="text-amber-700"
                       >
@@ -84,7 +103,7 @@ function CartPage() {
         </div>
       </div>
 
-      <BagPanel showCheckout={true} />
+      <BagPanel bagItems={bagItems} showCheckout={true} />
     </section>
   );
 }

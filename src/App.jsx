@@ -44,9 +44,13 @@ function App() {
           setSidebarOpen(true);
         }}
       />
-      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+       open={sidebarOpen}
+       onOpen={() => setSidebarOpen(true)}
+       onClose={() => setSidebarOpen(false)}
+      />
 
-      <main className="pb-20 md:pb-0">
+      <main className="pl-0 pb-20 md:pb-0">
         <Routes>
           <Route
             path="/"

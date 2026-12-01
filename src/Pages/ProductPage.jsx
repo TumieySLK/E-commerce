@@ -1,21 +1,18 @@
 import { Link, useParams } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
-import products from '../data/products';
-import { addItem } from '../store/cartSlice';
+import { products } from '../data/products';
 import BagPanel from '../components/Bagpanel';
 
-function ProductPage() {
+function ProductPage({ addToBag, bagItems }) {
   const { id } = useParams();
-  const dispatch = useDispatch();
 
   // find the product that matches the id in the link
   const product = products.find(function (item) {
-    return item.id === id;
+    return item.id === Number(id);
   });
 
   if (product === undefined) {
     return (
-      <div>
+      <div className="px-3 py-4 pl-16 md:pl-20">
         <p className="mb-4">We could not find that product.</p>
         <Link to="/" className="font-semibold text-amber-700">
           Back to shop
@@ -25,7 +22,7 @@ function ProductPage() {
   }
 
   return (
-    <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_260px]">
+    <section className="grid grid-cols-1 gap-6 px-3 py-4 pl-16 md:pl-20 md:pr-4 lg:grid-cols-[1fr_260px]">
       <div className="min-w-0">
         <Link to="/" className="text-sm text-stone-700">
           ‹ Back
@@ -54,7 +51,7 @@ function ProductPage() {
           {/* details */}
           <div>
             <h1 className="text-3xl md:text-4xl">{product.name}</h1>
-            <p className="text-xl text-stone-500">{product.variant}</p>
+            <p className="text-xl text-stone-500">{product.color}</p>
             <p className="mt-3 text-sm text-amber-700">
               ★★★★★ <span className="text-xs">{product.rating} / 5</span>
             </p>
@@ -64,7 +61,7 @@ function ProductPage() {
             <div className="mt-4 grid justify-items-end">
               <button
                 onClick={function () {
-                  dispatch(addItem(product));
+                  addToBag(product);
                 }}
                 className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2 text-sm font-semibold text-amber-400 hover:bg-stone-700"
               >
@@ -84,12 +81,12 @@ function ProductPage() {
           <h2 className="text-2xl">Description</h2>
           <p className="mt-2 text-sm text-stone-600">{product.description}</p>
           <p className="mt-2 text-sm text-stone-600">
-            Category: {product.category} · Material: {product.variant}
+            Category: {product.category} · Colour: {product.color}
           </p>
         </div>
       </div>
 
-      <BagPanel showCheckout={false} />
+      <BagPanel bagItems={bagItems} showCheckout={false} />
     </section>
   );
 }
