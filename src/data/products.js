@@ -19,7 +19,7 @@ export const products = [
       "Get all three gold rings for R9 999. A square, an oval link and a cross.",
     rating: 4.9,
     price: 9999.0,
-    image: "src/assets/golden-trio-ring.png",
+    image: "src/assets/golden-trio-ring-set.png",
   },
   {
     id: 3,
