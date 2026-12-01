@@ -1,6 +1,12 @@
-import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
-import { decreaseQty, increaseQty, removeItem } from "../cartSlice";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  selectCartItems,
+  selectCartTotalPrice,
+  removeItem,
+  increaseQty,
+  decreaseQty,
+} from "../store/cartSlice";
 
 function CartPage() {
   const items = useSelector((state) => state.cart.items);
