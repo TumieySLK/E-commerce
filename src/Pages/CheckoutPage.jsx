@@ -1,21 +1,8 @@
-// src/pages/CheckoutPage.jsx
-// Everything (shipping, payment, bag, order summary, back button) lives in this one file.
+// shipping, payment, bag, order summary, back button
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-/*
-  Figma numbers used here
-  Content-Frame : vertical flow, width 871px, gap 24px, left 102px, top 56px
-  Total-Summary : width 243px
-  Gap between content frame and summary ≈ 102px
-  Back button   : right-aligned under the summary (width 111)
-*/
-
-// Fallback data copied from the Figma design.
-// Swap these for your own selectors, e.g.
-//   const address = useSelector(selectAddress);
-//   const payment = useSelector(selectPayment);
 const DEFAULT_ADDRESS = {
   name: "Jane Smith",
   street: "14 Patterson Street",
@@ -76,14 +63,12 @@ function Stars({ rating }) {
 export default function CheckoutPage() {
   const navigate = useNavigate();
 
-  // Cart items from Redux (state.cart.items); falls back to the Figma sample items.
   const storeItems = useSelector((state) => state.cart?.items);
   const items = storeItems && storeItems.length ? storeItems : SAMPLE_ITEMS;
 
   const address = DEFAULT_ADDRESS;
   const payment = DEFAULT_PAYMENT;
 
-  // Local quantity tweaks for the - / + buttons
   const [qtyById, setQtyById] = useState({});
   const qty = (item) => qtyById[item.id] ?? item.quantity ?? 1;
   const changeQty = (item, delta) =>
@@ -101,7 +86,7 @@ export default function CheckoutPage() {
   return (
     <div style={s.page}>
       <div style={s.layout}>
-        {/* ---------- Content frame (871px, 24px gap) ---------- */}
+        {/* ---------- Content frame ---------- */}
         <main style={s.contentFrame}>
           {/* Shipping address */}
           <section style={s.card}>
@@ -193,7 +178,7 @@ export default function CheckoutPage() {
           </section>
         </main>
 
-        {/* ---------- Order summary (243px) + back button underneath ---------- */}
+        {/* ---------- Order summary and back button underneath ---------- */}
         <aside style={s.sideColumn}>
           <div style={s.summary}>
             <h2 style={s.summaryTitle}>Order Summary</h2>
@@ -235,7 +220,7 @@ export default function CheckoutPage() {
   );
 }
 
-/* ---------- Styles (kept in this file so the page is self-contained) ---------- */
+//style
 const s = {
   page: {
     minHeight: "100vh",
