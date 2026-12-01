@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 import { products } from "./data/products";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
-import Dashboard from "./Pages/Dashboard";
-import ProductPage from "./Pages/ProductPage";
-import CartPage from "./Pages/CartPage";
-import OrderSuccess from "./Pages/OrderSuccess";
-import CheckoutPage from "./Pages/CheckoutPage";
-import AddAddress from "./Pages/AddAddress";
+import Dashboard from "./pages/Dashboard";
+import ProductPage from "./pages/ProductPage";
+import CartPage from "./pages/CartPage";
+import OrderSuccess from "./pages/OrderSuccess";
+import CheckoutPage from "./pages/CheckoutPage";
+import AddAddress from "./pages/AddAddress";
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -27,6 +27,14 @@ function App() {
     });
   };
 
+  // totals for the phone bag bar
+  let totalQty = 0;
+  let totalPrice = 0;
+  bagItems.forEach(function (item) {
+    totalQty = totalQty + item.qty;
+    totalPrice = totalPrice + item.price * item.qty;
+  });
+
   return (
     <div className="min-h-screen bg-amber-50 text-stone-900">
       <Navbar
@@ -38,32 +46,48 @@ function App() {
       />
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Dashboard
-              products={products}
-              search={search}
-              addToBag={addToBag}
-            />
-          }
-        />
-        <Route
-          path="/product/:id"
-          element={<ProductPage addToBag={addToBag} />}
-        />
-        <Route
-          path="/cart"
-          element={<CartPage bagItems={bagItems} setBagItems={setBagItems} />}
-        />
-        <Route
-          path="/checkout"
-          element={<CheckoutPage bagItems={bagItems} />}
-        />
-        <Route path="/add-address" element={<AddAddress />} />
-        <Route path="/order-success" element={<OrderSuccess />} />
-      </Routes>
+      <main className="pb-20 md:pb-0">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Dashboard
+                products={products}
+                search={search}
+                addToBag={addToBag}
+                bagItems={bagItems}
+              />
+            }
+          />
+          <Route
+            path="/product/:id"
+            element={<ProductPage addToBag={addToBag} bagItems={bagItems} />}
+          />
+          <Route
+            path="/cart"
+            element={<CartPage bagItems={bagItems} setBagItems={setBagItems} />}
+          />
+          <Route
+            path="/checkout"
+            element={<CheckoutPage bagItems={bagItems} />}
+          />
+          <Route path="/add-address" element={<AddAddress />} />
+          <Route path="/order-success" element={<OrderSuccess />} />
+        </Routes>
+      </main>
+
+      {/* Bag bar: only shows on phones */}
+      <div className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-[1fr_auto] items-center gap-3 bg-stone-900 px-4 py-3 text-amber-400 md:hidden">
+        <span>
+          👜 {totalQty} items · R {totalPrice.toFixed(2)}
+        </span>
+        <Link
+          to="/cart"
+          className="rounded-xl bg-amber-500 px-4 py-2 font-semibold text-stone-900"
+        >
+          View Bag
+        </Link>
+      </div>
     </div>
   );
 }

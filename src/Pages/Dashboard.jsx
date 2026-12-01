@@ -1,48 +1,68 @@
-import { products } from "../data/products";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import products from '../data/products';
+import { addItem } from '../store/cartSlice';
+import Navbar from '../components/Navbar';
+import BagPanel from '../components/Bagpanel';
 
-export default function Dashboard({ search, addToBag }) {
-  const filtered = products.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase()),
-  );
+function Dashboard() {
+  const [search, setSearch] = useState('');
+  const dispatch = useDispatch();
+
+  // keep only the products that match the search box
+  const word = search.toLowerCase();
+  const shownProducts = products.filter(function (product) {
+    return product.name.toLowerCase().includes(word) || product.category.toLowerCase().includes(word);
+  });
 
   return (
-    <div className="flex-1 p-8 bg-[#f5f1eb]">
-      {/* Search like Figma */}
-      <div className="flex justify-center mb-8">
-        <input
-          value={search}
-          onChange={(e) => {}}
-          placeholder="Search rings, necklaces, earrings..."
-          className="w-[400px] px-4 py-2 rounded-full bg-white shadow-sm text-sm outline-none"
-        />
+    <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_260px]">
+      <div className="min-w-0">
+        <Navbar search={search} setSearch={setSearch} />
+
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 2xl:grid-cols-4">
+          {shownProducts.map(function (product) {
+            return (
+              <div key={product.id}>
+                <Link to={'/product/' + product.id}>
+                  <div className="flex h-36 items-center justify-center rounded-2xl bg-white p-4 md:h-40">
+                    <img src={product.image} alt={product.name} className="h-full object-contain" />
+                  </div>
+                </Link>
+
+                <Link to={'/product/' + product.id}>
+                  <h3 className="mt-3 text-base">{product.name}</h3>
+                </Link>
+                <p className="text-xs text-stone-500">{product.variant}</p>
+
+                <div className="mt-2 grid grid-cols-[1fr_auto] items-center gap-2">
+                  <p className="text-sm font-medium text-amber-700">R {product.price.toFixed(2)}</p>
+                  <button
+                    onClick={function () {
+                      dispatch(addItem(product));
+                    }}
+                    aria-label={'Add ' + product.name + ' to bag'}
+                    className="rounded-lg bg-stone-900 p-2 text-amber-400 hover:bg-stone-700"
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                      <path d="M3 6h18" />
+                      <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {shownProducts.length === 0 && <p className="mt-6 text-stone-600">No jewellery found. Try another word.</p>}
       </div>
 
-      {/* Figma 4-column grid */}
-      <div className="grid grid-cols-4 gap-6">
-        {filtered.map((p) => (
-          <div
-            key={p.id}
-            className="bg-white rounded-[18px] p-4 flex flex-col shadow-sm hover:shadow-md transition"
-          >
-            <div className="bg-[#faf6f1] rounded-xl h-44 flex items-center justify-center mb-3">
-              <img src={p.image} alt={p.name} className="h-36 object-contain" />
-            </div>
-            <h3 className="text-[13px] font-bold leading-tight">{p.name}</h3>
-            <p className="text-[11px] text-gray-400">{p.category}</p>
-            <div className="flex justify-between items-center mt-3">
-              <span className="text-[13px] font-bold">
-                R {p.price.toFixed(2)}
-              </span>
-              <button
-                onClick={() => addToBag(p)}
-                className="bg-black text-white w-6 h-6 rounded-[6px] flex items-center justify-center text-xs hover:bg-zinc-800"
-              >
-                +
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+      <BagPanel showCheckout={false} />
+    </section>
   );
 }
+
+export default Dashboard;

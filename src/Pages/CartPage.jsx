@@ -1,108 +1,90 @@
-import { Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import {
-  selectCartItems,
-  selectCartTotalPrice,
-  removeItem,
-  increaseQty,
-  decreaseQty,
-} from "../store/cartSlice";
+import { Link } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import products from '../data/products';
+import { selectCartItems, removeItem, increaseQty, decreaseQty } from '../store/cartSlice';
+import BagPanel from '../components/Bagpanel';
 
 function CartPage() {
-  const items = useSelector((state) => state.cart.items);
+  const items = useSelector(selectCartItems);
   const dispatch = useDispatch();
-  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-  if (items.length === 0) {
-    return (
-      <section className="p-8 text-center">
-        <h2 className="text-2xl font-bold">Your Bag is Empty</h2>
-        <Link to="/" className="mt-4 inline-block text-amber-700 underline">
-          Go Shopping
-        </Link>
-      </section>
-    );
-  }
 
   return (
-    <section className="p-6">
-      <h2 className="text-2xl font-bold mb-6">Check your Bag Items</h2>
+    <section className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_260px]">
+      <div className="min-w-0">
+        <h1 className="mb-6 text-3xl">Check your Bag Items</h1>
 
-      <div className="space-y-4">
-        {items.map((item) => (
-          <div
-            key={item.id}
-            className="flex gap-4 rounded-xl bg-white p-4 shadow-md"
-          >
-            {/* THIS IS THE FIX FOR IMAGES */}
-            <img
-              src={item.image}
-              alt={item.name}
-              className="h-20 w-20 rounded-xl object-contain bg-stone-50 p-2"
-              onError={(e) => {
-                e.target.src = "https://via.placeholder.com/80?text=Jewel";
-              }}
-            />
-
-            <div className="flex-1">
-              <h3 className="text-lg font-semibold">{item.name}</h3>
-              <p className="text-sm text-stone-500">
-                {item.variant || "Rings"}
-              </p>
-              <p className="mt-2 text-sm">
-                R {item.price.toFixed(2)} x {item.qty}
-              </p>
-
-              <div className="mt-2 flex items-center gap-3">
-                <button
-                  onClick={() => dispatch(decreaseQty(item.id))}
-                  className="rounded-xl bg-stone-100 px-3 py-1 text-rose-700"
-                >
-                  -
-                </button>
-                <span>{item.qty}</span>
-                <button
-                  onClick={() => dispatch(increaseQty(item.id))}
-                  className="rounded-xl bg-stone-100 px-3 py-1 text-amber-700"
-                >
-                  +
-                </button>
-                <button
-                  onClick={() => dispatch(removeItem(item.id))}
-                  className="ml-auto text-sm text-rose-700"
-                >
-                  Remove
-                </button>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-6 h-fit rounded-xl bg-white p-6 text-center shadow-md">
-        <h2 className="text-xl font-semibold">Bag</h2>
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {items.map((item) => (
-            <img
-              key={item.id}
-              src={item.image}
-              alt={item.name}
-              className="h-16 w-full rounded-lg object-contain bg-stone-50 p-1"
-            />
-          ))}
-        </div>
-        <p className="mt-4 text-sm">
-          Bag Total: <span className="font-semibold">R {total.toFixed(2)}</span>
-        </p>
-        {items.length > 0 && (
-          <Link
-            to="/checkout"
-            className="mt-4 inline-block rounded-xl bg-stone-900 px-4 py-2 text-white"
-          >
-            Checkout
-          </Link>
+        {items.length === 0 && (
+          <p className="text-stone-600">
+            Your bag is empty.{' '}
+            <Link to="/" className="font-semibold text-amber-700">
+              Start shopping
+            </Link>
+          </p>
         )}
+
+        <div className="grid gap-4">
+          {items.map(function (item) {
+            // get the description and rating from the product list
+            const info = products.find(function (product) {
+              return product.id === item.id;
+            });
+
+            return (
+              <div key={item.id} className="grid grid-cols-[96px_1fr] gap-4 rounded-2xl bg-white p-4 md:grid-cols-[128px_1fr]">
+                <img src={item.image} alt={item.name} className="h-24 w-24 object-contain md:h-32 md:w-32" />
+
+                <div className="grid content-between gap-2">
+                  <div>
+                    <div className="grid grid-cols-[1fr_auto] gap-2">
+                      <h3 className="text-xl">{item.name}</h3>
+                      <button
+                        onClick={function () {
+                          dispatch(removeItem(item.id));
+                        }}
+                        className="text-xs text-rose-700"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    <p className="text-sm text-stone-500">{item.variant}</p>
+                    <p className="mt-1 text-xs">{info && info.description}</p>
+                    <p className="mt-1 text-sm text-amber-700">
+                      ★★★★★ <span className="text-xs">{info && info.rating} / 5</span>
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-[1fr_auto] items-center gap-2 text-sm">
+                    <p>
+                      R {item.price.toFixed(2)} x {item.qty}
+                    </p>
+                    <div className="grid grid-cols-3 items-center gap-3 text-center">
+                      <button
+                        onClick={function () {
+                          dispatch(decreaseQty(item.id));
+                        }}
+                        className="text-rose-700"
+                      >
+                        −
+                      </button>
+                      <span>{item.qty}</span>
+                      <button
+                        onClick={function () {
+                          dispatch(increaseQty(item.id));
+                        }}
+                        className="text-amber-700"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
+
+      <BagPanel showCheckout={true} />
     </section>
   );
 }
