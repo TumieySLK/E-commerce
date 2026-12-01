@@ -29,6 +29,11 @@ function App() {
           setSidebarOpen(false);
         }}
       />
+      <div className="flex min-h-screen bg-[#f5f1eb]">
+        <Sidebar />
+        <Dashboard search={search} addToBag={addToBag} />
+        <Bag /> {/* Right side panel like Figma */}
+      </div>
 
       <main className="mx-auto max-w-6xl px-4 py-8 md:px-8">
         <Routes>

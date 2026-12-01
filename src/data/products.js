@@ -8,7 +8,7 @@ export const products = [
       "A timeless ring with one sparkling stone on a slim white gold band.",
     rating: 4.8,
     price: 24999.0,
-    image: "/assets/classic-solitaire-ring.png",
+    image: "src/assets/classic-solitaire-ring.png",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ export const products = [
       "Get all three gold rings for R9 999. A square, an oval link and a cross.",
     rating: 4.9,
     price: 9999.0,
-    image: "/assets/golden-trio-ring.png",
+    image: "src/assets/golden-trio-ring.png",
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const products = [
       " Get both rose gold rings for R16 999. One has a delicate flower and the other has three glittering clusters.",
     rating: 4.7,
     price: 16999.0,
-    image: "/assets/blossom-cluster-rings.png",
+    image: "src/assets/blossom-cluster-rings.png",
   },
 
   {
@@ -42,7 +42,7 @@ export const products = [
       " A bold centre stone surrounded by tiny sparkling diamonds on a rose gold band. Made for special nights.",
     rating: 4.9,
     price: 19999.0,
-    image: "/assets/midnight-halo-ring.png ",
+    image: "src/assets/midnight-halo-ring.png ",
   },
 
   {
@@ -54,7 +54,7 @@ export const products = [
       "A light open cuff with a pink stone on one end and a clear stone on the other. Easy to wear every day.",
     rating: 4.4,
     price: 4499.0,
-    image: "/assets/duo-stone-cuff.png",
+    image: "src/assets/duo-stone-cuff.png",
   },
 
   {
@@ -66,7 +66,7 @@ export const products = [
       "A fine silver chain with a soft aqua heart in the middle and sparkling stones on each side. A sweet gift for someone you love.",
     rating: 4.5,
     price: 3299.0,
-    image: "/assets/aqua-heart-bracelet.png",
+    image: "src/assets/aqua-heart-bracelet.png",
   },
 
   {
@@ -78,7 +78,7 @@ export const products = [
       "Get the full stack for R7 299. Gold chains, a pearl strand and a little flower charm that look lovely together.",
     rating: 4.6,
     price: 7299.0,
-    image: "/assets/pearl-gold-bracelet-stack.png",
+    image: "src/assets/pearl-gold-bracelet-stack.png",
   },
 
   {
@@ -90,7 +90,7 @@ export const products = [
       "A smooth, wide gold cuff with curved open ends. Simple on its own and strong enough to be the star of your outfit.",
     rating: 4.5,
     price: 5999.0,
-    image: "/assets/golden-wave-cuff.png",
+    image: "src/assets/golden-wave-cuff.png",
   },
 
   {
@@ -102,7 +102,7 @@ export const products = [
       "Pretty silver bows with a sparkling teardrop crystal hanging below. Sweet, light and perfect for any day.",
     rating: 4.8,
     price: 2899.0,
-    image: "/assets/crystal-bow-earrings.png",
+    image: "src/assets/crystal-bow-earrings.png",
   },
 
   {
@@ -114,7 +114,7 @@ export const products = [
       "Long rose gold drops with a soft pink pear-shaped stone, surrounded by tiny crystals. Great for weddings and dinners.",
     rating: 4.7,
     price: 5299.0,
-    image: "/assets/blush-teardrop-earrings.png",
+    image: "src/assets/blush-teardrop-earrings.png",
   },
 
   {
@@ -126,7 +126,7 @@ export const products = [
       "Small gold studs with two linked rings. Simple but nice, and easy to wear with anything.",
     rating: 4.3,
     price: 2199.0,
-    image: "/assets/golden-knot-earrings.png",
+    image: "src/assets/golden-knot-earrings.png",
   },
 
   {
@@ -138,7 +138,7 @@ export const products = [
       "Chunky twisted hoops with a warm, shiny finish. They catch the light with every move.",
     rating: 4.6,
     price: 3699.0,
-    image: "/assets/twisted-gold-hoops.png",
+    image: "src/assets/twisted-gold-hoops.png",
   },
 
   {
@@ -150,7 +150,7 @@ export const products = [
       "Choose one fine gold chain with a tiny plane, anchor or cross charm for R2 399.",
     rating: 4.5,
     price: 2399.0,
-    image: "/assets/charm-pendant-necklaces.png",
+    image: "src/assets/charm-pendant-necklaces.png",
   },
 
   {
@@ -162,7 +162,7 @@ export const products = [
       "Get all 3 for R5 999 instead of buying them one by one. A plane, an anchor and a cross on fine gold chains. Layer them or share them.",
     rating: 4.7,
     price: 5999.0,
-    image: "/assets/charm-pendant-necklaces.png",
+    image: "src/assets/charm-pendant-necklaces.png",
   },
 
   {
@@ -174,7 +174,7 @@ export const products = [
       "A crystal flower necklace with a pear-shaped drop at the front. Made for brides and unforgettable evenings.",
     rating: 4.9,
     price: 13999.0,
-    image: "/assets/bridal-blossom-necklace.png",
+    image: "src/assets/bridal-blossom-necklace.png",
   },
 
   {
@@ -186,7 +186,7 @@ export const products = [
       " Get this lovely set for R27 999. It comes with two pendant necklaces, a sparkling ring, a tennis bracelet and a pair of huggie earrings.",
     rating: 4.8,
     price: 27999.0,
-    image: "/assets/rose-gold-radiance-set.png",
+    image: "src/assets/rose-gold-radiance-set.png",
   },
 
   {
@@ -198,6 +198,6 @@ export const products = [
       " Get this set for R16 999. It includes two pendant necklaces, a stone cuff and a pair of knot studs. A gift she will not forget.",
     rating: 4.7,
     price: 16999.0,
-    image: "/assets/rose-gold-blush-set.png",
+    image: "src/assets/rose-gold-blush-set.png",
   },
 ];
