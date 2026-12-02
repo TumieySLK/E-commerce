@@ -1,11 +1,10 @@
-import { Link, useParams } from 'react-router-dom';
-import { products } from '../data/products';
-import BagPanel from '../components/Bagpanel';
+import { Link, useParams } from "react-router-dom";
+import { products } from "../data/products";
+import BagPanel from "../components/bagpanel";
 
 function ProductPage({ addToBag, bagItems }) {
   const { id } = useParams();
 
-  
   const product = products.find(function (item) {
     return item.id === Number(id);
   });
@@ -33,18 +32,34 @@ function ProductPage({ addToBag, bagItems }) {
           <div className="grid grid-cols-[auto_1fr] gap-3">
             <div className="grid content-start gap-3">
               <div className="h-10 w-10 rounded-lg bg-white p-1">
-                <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div className="h-10 w-10 rounded-lg bg-white p-1">
-                <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div className="h-10 w-10 rounded-lg bg-white p-1">
-                <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-full w-full object-contain"
+                />
               </div>
             </div>
 
             <div className="flex h-72 items-center justify-center rounded-2xl bg-white p-4 md:w-64">
-              <img src={product.image} alt={product.name} className="h-full object-contain" />
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-full object-contain"
+              />
             </div>
           </div>
 
@@ -65,7 +80,15 @@ function ProductPage({ addToBag, bagItems }) {
                 }}
                 className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2 text-sm font-semibold text-amber-400 hover:bg-stone-700"
               >
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
                   <path d="M3 6h18" />
                   <path d="M16 10a4 4 0 0 1-8 0" />

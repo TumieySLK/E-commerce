@@ -1,15 +1,14 @@
-import { useState } from "react";
-import { Routes, Route, Link } from "react-router-dom";
-import { products } from "./data/products";
-import Navbar from "./components/Navbar";
-import Sidebar from "./components/Sidebar";
-import Dashboard from "./pages/Dashboard";
-import ProductPage from "./pages/ProductPage";
-import CartPage from "./pages/CartPage";
-import OrderSuccess from "./pages/OrderSuccess";
-import CheckoutPage from "./pages/CheckoutPage";
-import AddAddress from "./pages/AddAddress";
-
+import React, { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/navbar";
+import Sidebar from "./components/sidebar";
+import Dashboard from "./pages/dashboard";
+import ProductPage from "./pages/productpage";
+import CartPage from "./pages/cartpage";
+import OrderSuccess from "./pages/ordersuccess";
+import CheckoutPage from "./pages/checkoutpage";
+import AddAddress from "./pages/addaddress";
+import BagPanel from "./components/bagpanel";
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
