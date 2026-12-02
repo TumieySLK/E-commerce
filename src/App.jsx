@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import { products } from "./data/products";
-import Navbar from "./components/Navbar";
-import Sidebar from "./components/Sidebar";
-import Dashboard from "./pages/Dashboard";
-import ProductPage from "./pages/ProductPage";
-import CartPage from "./pages/CartPage";
+import Navbar from "./components/navbar";
+import Sidebar from "./components/sidebar";
+import Dashboard from "./pages/dashboard";
+import ProductPage from "./pages/productpage";
+import CartPage from "./pages/cartpage";
 import OrderSuccess from "./pages/OrderSuccess";
 import CheckoutPage from "./pages/CheckoutPage";
 import AddAddress from "./pages/AddAddress";
