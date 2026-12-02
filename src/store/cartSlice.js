@@ -1,8 +1,8 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 // get the saved cart from localStorage, or start with an empty one
 function getSavedCart() {
-  const saved = localStorage.getItem('happyJewelsCart');
+  const saved = localStorage.getItem("happyJewelsCart");
   if (saved) {
     return JSON.parse(saved);
   }
@@ -10,10 +10,11 @@ function getSavedCart() {
 }
 
 const cartSlice = createSlice({
-  name: 'cart',
+  name: "cart",
   initialState: {
     items: getSavedCart(),
   },
+
   reducers: {
     // add a product, or add 1 more if it is already in the bag
     addItem: function (state, action) {
@@ -73,7 +74,8 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addItem, removeItem, increaseQty, decreaseQty, clearCart } = cartSlice.actions;
+export const { addItem, removeItem, increaseQty, decreaseQty, clearCart } =
+  cartSlice.actions;
 
 // selectors: they work out the values from the cart
 export function selectCartItems(state) {

@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import products from '../data/products';
-import { addItem, selectCartItems, selectCartTotalPrice } from '../store/cartSlice';
+import BagPanel from '../components/Bagpanel';
 
-function Dashboard({ search }) {
-  const dispatch = useDispatch();
-  const cartItems = useSelector(selectCartItems);
-  const total = useSelector(selectCartTotalPrice);
-
+function Dashboard({ products, search, addToBag, bagItems }) {
   // keep only the products that match the search box
   const word = search.toLowerCase();
   const shownProducts = products.filter(function (product) {
@@ -15,30 +9,38 @@ function Dashboard({ search }) {
   });
 
   return (
-    <section className="grid gap-8 md:grid-cols-[1fr_250px]">
-      <div>
-        <h1 className="mb-6 text-3xl font-bold">Shine a little brighter</h1>
+    <section className="grid grid-cols-1 gap-6 px-3 py-4 pl-16 md:pl-20 md:pr-4 lg:grid-cols-[1fr_260px]">
+    <div className="min-w-0">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 2xl:grid-cols-4">
+      {shownProducts.map(function (product) {
+      return (
+        <div key={product.id}>
+        <Link to={'/product/' + product.id}>
+        <div className="flex h-36 items-center justify-center rounded-2xl bg-white p-4 md:h-40">
+        <img src={product.image} alt={product.name} className="h-full object-contain" />
+          </div>
+          </Link>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {shownProducts.map(function (product) {
-            return (
-              <div key={product.id} className="rounded-xl bg-white p-4 shadow-md">
-                <Link to={'/product/' + product.id} state={{ product: product }}>
-                  <img src={product.image} alt={product.name} className="h-40 w-full rounded-xl object-contain" />
-                </Link>
-                <h3 className="mt-3 text-lg font-semibold">{product.name}</h3>
-                <p className="text-sm text-stone-500">{product.variant}</p>
-                <p className="text-sm text-stone-400">{product.category}</p>
-                <div className="mt-2 flex items-center justify-between">
-                  <p className="font-semibold text-amber-700">R {product.price.toFixed(2)}</p>
-                  <button
-                    onClick={function () {
-                      dispatch(addItem(product));
-                    }}
-                    className="rounded-xl bg-stone-900 px-3 py-2 text-amber-400 hover:bg-stone-700"
+            <Link to={'/product/' + product.id}>
+            <h3 className="mt-3 text-base">{product.name}</h3>
+            </Link>
+            <p className="text-xs text-stone-500">{product.color}</p>
+
+            <div className="mt-2 grid grid-cols-[1fr_auto] items-center gap-2">
+            <p className="text-sm font-medium text-amber-700">R {product.price.toFixed(2)}</p>
+            <button
+              onClick={function () {
+                addToBag(product);
+                }}
+                aria-label={'Add ' + product.name + ' to bag'}
+                className="rounded-lg bg-stone-900 p-2 text-amber-400 hover:bg-stone-700"
                   >
-                    👜
-                  </button>
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                </button>
                 </div>
               </div>
             );
@@ -48,26 +50,7 @@ function Dashboard({ search }) {
         {shownProducts.length === 0 && <p className="text-stone-600">No jewellery found. Try another word.</p>}
       </div>
 
-      {/* Bag */}
-      <div className="h-fit rounded-xl bg-white p-6 text-center shadow-md">
-        <h2 className="text-xl font-semibold">Bag</h2>
-
-        {cartItems.length === 0 && <p className="mt-3 text-sm text-stone-500">Your bag is empty.</p>}
-
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {cartItems.map(function (item) {
-            return <img key={item.id} src={item.image} alt={item.name} className="h-16 w-full rounded-xl object-contain" />;
-          })}
-        </div>
-
-        <p className="mt-4 text-sm">
-          Bag Total: <span className="font-semibold">R {total.toFixed(2)}</span>
-        </p>
-
-        <Link to="/cart" className="mt-4 inline-block rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-amber-400 hover:bg-stone-700">
-          View Bag
-        </Link>
-      </div>
+      <BagPanel bagItems={bagItems} showCheckout={false} />
     </section>
   );
 }
