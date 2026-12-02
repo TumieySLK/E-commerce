@@ -1,198 +1,261 @@
-// Add address form
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const FIELDS = [
-  {
-    name: "name",
-    label: "Shipping Name",
-    placeholder: "Jane Smith",
-    autoComplete: "name",
-  },
-  {
-    name: "street",
-    label: "Street Name",
-    placeholder: "14 Patterson Street",
-    autoComplete: "street-address",
-  },
-  {
-    name: "city",
-    label: "City",
-    placeholder: "Springs",
-    autoComplete: "address-level2",
-  },
-  {
-    name: "state",
-    label: "State/Province",
-    placeholder: "Gauteng",
-    autoComplete: "address-level1",
-  },
-  {
-    name: "country",
-    label: "Country",
-    placeholder: "South Africa",
-    autoComplete: "country-name",
-  },
-];
+const initialForm = {
+  fullName: "",
+  phone: "",
+  street: "14 Patterson Street",
+  region: "Gauteng",
+  city: "Soweto",
+  country: "South Africa",
+  addressLabel: "Home",
+  isDefault: false,
+};
 
-export default function AddressPage() {
+export default function AddAddress() {
   const navigate = useNavigate();
+  const [form, setForm] = useState(initialForm);
+  const [error, setError] = useState({});
 
-  const [form, setForm] = useState({
-    name: "",
-    street: "",
-    city: "",
-    state: "",
-    country: "",
-    makeDefault: true,
-  });
-  const [error, setError] = useState("");
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
+  };
 
-  const update = (field, value) => {
-    setError("");
-    setForm((prev) => ({ ...prev, [field]: value }));
+  const validate = () => {
+    const errs = {};
+    if (!form.fullName) errs.fullName = "Full name required";
+    if (!form.phone) errs.phone = "Phone required";
+    if (!form.street) errs.street = "Street required";
+    if (!form.city) errs.city = "City required";
+    setError(errs);
+    return Object.keys(errs).length === 0;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const missing = FIELDS.find((f) => !form[f.name].trim());
-    if (missing) return setError(`Enter the ${missing.label.toLowerCase()}.`);
-
-    const address = {
-      name: form.name.trim(),
-      street: form.street.trim(),
-      region: `${form.city.trim()}, ${form.state.trim()}`,
-      country: form.country.trim(),
-      isDefault: form.makeDefault,
-    };
-
-    console.log("Address to save:", address);
+    if (!validate()) return;
+    // Save address logic here
     navigate("/checkout");
+  };
+
+  // THEME MATCHING YOUR DASHBOARD - BEIGE / WHITE / BLACK
+  const s = {
+    page: {
+      minHeight: "100vh",
+      background: "#F8F5F0", // Dashboard beige
+      padding: "24px",
+      display: "flex",
+      justifyContent: "center",
+      fontFamily: "'Inter', system-ui, sans-serif",
+    },
+    card: {
+      background: "#FFFFFF",
+      borderRadius: "12px",
+      padding: "32px",
+      width: "100%",
+      maxWidth: "520px",
+      border: "1px solid #EDE8E0",
+      boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+      height: "fit-content",
+    },
+    title: {
+      fontSize: "20px",
+      fontWeight: "700",
+      marginBottom: "4px",
+      color: "#1a1a1a",
+    },
+    subtitle: { fontSize: "13px", color: "#888", marginBottom: "24px" },
+    label: {
+      fontSize: "12px",
+      fontWeight: "600",
+      letterSpacing: "0.5px",
+      textTransform: "uppercase",
+      color: "#333",
+      marginBottom: "6px",
+      display: "block",
+    },
+    input: {
+      width: "100%",
+      padding: "12px 14px",
+      borderRadius: "8px",
+      border: "1px solid #EDE8E0",
+      background: "#FFFEFD",
+      fontSize: "14px",
+      outline: "none",
+      marginBottom: "16px",
+      boxSizing: "border-box",
+    },
+    inputError: { border: "1px solid #c44" },
+    row: { display: "flex", gap: "12px" },
+    col: { flex: 1 },
+    checkboxWrap: {
+      display: "flex",
+      alignItems: "center",
+      gap: "8px",
+      margin: "16px 0",
+      fontSize: "13px",
+      color: "#555",
+    },
+    saveBtn: {
+      width: "100%",
+      padding: "14px",
+      background: "#1a1a1a",
+      color: "white",
+      borderRadius: "8px",
+      border: "none",
+      fontWeight: "600",
+      cursor: "pointer",
+      marginTop: "12px",
+    },
+    cancelBtn: {
+      width: "100%",
+      padding: "12px",
+      background: "white",
+      color: "#1a1a1a",
+      borderRadius: "8px",
+      border: "1px solid #EDE8E0",
+      fontWeight: "600",
+      cursor: "pointer",
+      marginTop: "10px",
+    },
+    errorText: {
+      fontSize: "11px",
+      color: "#c44",
+      marginTop: "-12px",
+      marginBottom: "12px",
+    },
   };
 
   return (
     <div style={s.page}>
-      <section style={s.card}>
-        <form onSubmit={handleSubmit} noValidate>
-          {FIELDS.map((field, index) => (
-            <div key={field.name}>
-              <label
-                htmlFor={field.name}
-                style={{ ...s.label, marginTop: index === 0 ? 0 : 20 }}
-              >
-                {field.label}
-              </label>
+      <div style={s.card}>
+        <h2 style={s.title}>Add New Address</h2>
+        <p style={s.subtitle}>Add a new shipping address for your orders</p>
+
+        <form onSubmit={handleSubmit}>
+          <label style={s.label}>Full Name</label>
+          <input
+            style={{ ...s.input, ...(error.fullName ? s.inputError : {}) }}
+            name="fullName"
+            value={form.fullName}
+            onChange={handleChange}
+            placeholder="John Maker"
+          />
+          {error.fullName && <p style={s.errorText}>{error.fullName}</p>}
+
+          <label style={s.label}>Phone Number</label>
+          <input
+            style={{ ...s.input, ...(error.phone ? s.inputError : {}) }}
+            name="phone"
+            value={form.phone}
+            onChange={handleChange}
+            placeholder="082 123 4567"
+          />
+          {error.phone && <p style={s.errorText}>{error.phone}</p>}
+
+          <label style={s.label}>Street Address</label>
+          <input
+            style={{ ...s.input, ...(error.street ? s.inputError : {}) }}
+            name="street"
+            value={form.street}
+            onChange={handleChange}
+            placeholder="14 Patterson Street"
+          />
+          {error.street && <p style={s.errorText}>{error.street}</p>}
+
+          <div style={s.row}>
+            <div style={s.col}>
+              <label style={s.label}>City</label>
               <input
-                id={field.name}
                 style={s.input}
-                placeholder={field.placeholder}
-                autoComplete={field.autoComplete}
-                value={form[field.name]}
-                onChange={(e) => update(field.name, e.target.value)}
+                name="city"
+                value={form.city}
+                onChange={handleChange}
+                placeholder="Soweto"
               />
             </div>
-          ))}
+            <div style={s.col}>
+              <label style={s.label}>Region</label>
+              <input
+                style={s.input}
+                name="region"
+                value={form.region}
+                onChange={handleChange}
+                placeholder="Gauteng"
+              />
+            </div>
+          </div>
 
-          <label style={s.checkRow}>
+          <label style={s.label}>Country</label>
+          <input
+            style={s.input}
+            name="country"
+            value={form.country}
+            onChange={handleChange}
+            placeholder="South Africa"
+          />
+
+          <label style={s.label}>Address Label</label>
+          <div style={s.row}>
+            <label style={{ ...s.checkboxWrap, margin: "0 12px 16px 0" }}>
+              <input
+                type="radio"
+                name="addressLabel"
+                value="Home"
+                checked={form.addressLabel === "Home"}
+                onChange={handleChange}
+              />{" "}
+              Home
+            </label>
+            <label style={{ ...s.checkboxWrap, margin: "0 12px 16px 0" }}>
+              <input
+                type="radio"
+                name="addressLabel"
+                value="Work"
+                checked={form.addressLabel === "Work"}
+                onChange={handleChange}
+              />{" "}
+              Work
+            </label>
+          </div>
+
+          <label style={s.checkboxWrap}>
             <input
               type="checkbox"
-              checked={form.makeDefault}
-              onChange={(e) => update("makeDefault", e.target.checked)}
+              name="isDefault"
+              checked={form.isDefault}
+              onChange={handleChange}
             />
-            <span>Save this as your default address</span>
+            Make this your default address
           </label>
 
-          {error && (
-            <p role="alert" style={s.error}>
-              {error}
-            </p>
-          )}
-
-          <button type="submit" style={s.addBtn}>
-            Add Address
+          <button type="submit" style={s.saveBtn}>
+            Save Address
           </button>
+          <button
+            type="button"
+            style={s.cancelBtn}
+            onClick={() => navigate("/checkout")}
+          >
+            Cancel & Return to Checkout
+          </button>
+
+          <p
+            style={{
+              fontSize: "11px",
+              color: "#999",
+              textAlign: "center",
+              marginTop: "16px",
+            }}
+          >
+            🔒 Secure Connection
+          </p>
         </form>
-
-        <div style={s.footerRow}>
-          <button type="button" style={s.backBtn} onClick={() => navigate(-1)}>
-            <span aria-hidden="true">‹</span> Back
-          </button>
-          <span style={s.secure}>
-            <span aria-hidden="true">🔒</span> Secure Connection
-          </span>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
-
-//Style
-const s = {
-  page: {
-    minHeight: "100vh",
-    background: "#f3f3fa",
-    padding: "56px 16px",
-    boxSizing: "border-box",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "flex-start",
-    fontFamily: "'Inter', system-ui, sans-serif",
-    color: "#1c1c28",
-  },
-  card: {
-    width: 676,
-    maxWidth: "100%",
-    boxSizing: "border-box",
-    background: "#fff",
-    borderRadius: 8,
-    padding: "32px 40px",
-    boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
-  },
-  label: { display: "block", marginBottom: 8, fontSize: 12, color: "#8a8a99" },
-  input: {
-    width: "100%",
-    boxSizing: "border-box",
-    padding: "16px 18px",
-    border: "1px solid #dcdce6",
-    borderRadius: 8,
-    fontSize: 15,
-    background: "#fff",
-    color: "#1c1c28",
-    boxShadow: "0 2px 6px rgba(0,0,0,0.04)",
-  },
-  checkRow: {
-    display: "flex",
-    alignItems: "center",
-    gap: 10,
-    margin: "28px 0",
-    fontSize: 14,
-    cursor: "pointer",
-  },
-  error: { margin: "0 0 12px", fontSize: 13, color: "#c8203c" },
-  addBtn: {
-    width: "100%",
-    padding: "14px 0",
-    background: "#1d1d2b",
-    color: "#fff",
-    border: "none",
-    borderRadius: 8,
-    fontSize: 14,
-    cursor: "pointer",
-  },
-  footerRow: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginTop: 28,
-  },
-  backBtn: {
-    padding: "8px 18px",
-    background: "#fff",
-    border: "1.5px solid #4a5fc1",
-    borderRadius: 6,
-    fontSize: 13,
-    cursor: "pointer",
-  },
-  secure: { fontSize: 13, color: "#2f8f5b" },
-};
