@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 import Navbar from "./components/navbar";
 import Sidebar from "./components/sidebar";
 import Dashboard from "./pages/dashboard";
@@ -9,6 +9,7 @@ import OrderSuccess from "./pages/ordersuccess";
 import CheckoutPage from "./pages/checkoutpage";
 import AddAddress from "./pages/addaddress";
 import BagPanel from "./components/bagpanel";
+import { products } from "./data/products.js";
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
