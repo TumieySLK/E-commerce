@@ -74,9 +74,11 @@ function App() {
           /{" "}
           <Route
             path="/checkout"
-            element={<CheckoutPage bagItems={bagItems} />}
+            element={
+              <CheckoutPage bagItems={bagItems} setBagItems={setBagItems} />
+            }
           />
-          <Route path="/checkout/address" element={<AddAddress />} />
+          <Route path="/add-address" element={<AddAddress />} />
           <Route path="/order-success" element={<OrderSuccess />} />
         </Routes>
       </main>
