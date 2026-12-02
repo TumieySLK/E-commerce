@@ -45,9 +45,9 @@ function App() {
         }}
       />
       <Sidebar
-       open={sidebarOpen}
-       onOpen={() => setSidebarOpen(true)}
-       onClose={() => setSidebarOpen(false)}
+        open={sidebarOpen}
+        onOpen={() => setSidebarOpen(true)}
+        onClose={() => setSidebarOpen(false)}
       />
 
       <main className="pl-0 pb-20 md:pb-0">
@@ -71,8 +71,9 @@ function App() {
             path="/cart"
             element={<CartPage bagItems={bagItems} setBagItems={setBagItems} />}
           />
+          /{" "}
           <Route
-            path="/checkout"
+            path="/checkout/payment"
             element={<CheckoutPage bagItems={bagItems} />}
           />
           <Route path="/add-address" element={<AddAddress />} />
