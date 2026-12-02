@@ -6,9 +6,9 @@ import Sidebar from "./components/sidebar";
 import Dashboard from "./pages/dashboard";
 import ProductPage from "./pages/productpage";
 import CartPage from "./pages/cartpage";
-import OrderSuccess from "./pages/OrderSuccess";
-import CheckoutPage from "./pages/CheckoutPage";
-import AddAddress from "./pages/AddAddress";
+import OrderSuccess from "./pages/ordersuccess";
+import CheckoutPage from "./pages/checkoutpage";
+import AddAddress from "./pages/addaddress";
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import BagPanel from "../components/Bagpanel";
+import BagPanel from "../components/bagpanel";
 
 function CartPage({ bagItems, setBagItems }) {
   function increaseQty(id) {
