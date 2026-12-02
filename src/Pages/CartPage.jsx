@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import BagPanel from '../components/BagPanel';
+import { Link } from "react-router-dom";
+import BagPanel from "../components/Bagpanel";
 
 function CartPage({ bagItems, setBagItems }) {
   function increaseQty(id) {
@@ -9,7 +9,7 @@ function CartPage({ bagItems, setBagItems }) {
           return { ...item, qty: item.qty + 1 };
         }
         return item;
-      })
+      }),
     );
   }
 
@@ -20,7 +20,7 @@ function CartPage({ bagItems, setBagItems }) {
           return { ...item, qty: item.qty - 1 };
         }
         return item;
-      })
+      }),
     );
   }
 
@@ -28,7 +28,7 @@ function CartPage({ bagItems, setBagItems }) {
     setBagItems(
       bagItems.filter(function (item) {
         return item.id !== id;
-      })
+      }),
     );
   }
 
@@ -39,7 +39,7 @@ function CartPage({ bagItems, setBagItems }) {
 
         {bagItems.length === 0 && (
           <p className="text-stone-600">
-            Your bag is empty.{' '}
+            Your bag is empty.{" "}
             <Link to="/" className="font-semibold text-amber-700">
               Start shopping
             </Link>
@@ -49,8 +49,15 @@ function CartPage({ bagItems, setBagItems }) {
         <div className="grid gap-4">
           {bagItems.map(function (item) {
             return (
-              <div key={item.id} className="grid grid-cols-[96px_1fr] gap-4 rounded-2xl bg-white p-4 md:grid-cols-[128px_1fr]">
-                <img src={item.image} alt={item.name} className="h-24 w-24 object-contain md:h-32 md:w-32" />
+              <div
+                key={item.id}
+                className="grid grid-cols-[96px_1fr] gap-4 rounded-2xl bg-white p-4 md:grid-cols-[128px_1fr]"
+              >
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="h-24 w-24 object-contain md:h-32 md:w-32"
+                />
 
                 <div className="grid content-between gap-2">
                   <div>
